@@ -1,0 +1,122 @@
+Technology Stack Specification (Final & Simplified)
+Project Title
+Hyperlocal Skill & Service Exchange Platform
+1. Tech Stack Philosophy
+The technology stack is intentionally kept minimal, cohesive, and easy to maintain, focusing on rapid development, clarity of architecture, and suitability for an academic project.
+All selected technologies are widely adopted, beginner-friendly, and require no paid infrastructure.
+2. Frontend Technology Stack
+2.1 Framework
+React.js
+Justification:
+Component-based UI development
+Efficient rendering using virtual DOM
+Strong ecosystem and community support
+Ideal for single-page applications
+2.2 Programming Language
+JavaScript (ES6+)
+Justification:
+Avoids additional complexity of TypeScript
+Faster development and debugging
+Sufficient for frontend logic and API handling
+2.3 Styling
+CSS3
+Justification:
+Simple and lightweight
+Supports responsive layouts using Flexbox and Grid
+No dependency on UI libraries
+2.4 API Communication
+Fetch API
+Justification:
+Native browser support
+No additional dependencies
+Clean integration with REST APIs
+3. Backend Technology Stack
+3.1 Programming Language
+Python
+Justification:
+Clean syntax and rapid development
+Easy implementation of business logic
+Suitable for algorithm-driven features like trust score computation
+3.2 Backend Framework
+FastAPI
+Justification:
+High performance
+Built-in request validation
+Native WebSocket support
+Automatic API documentation
+3.3 API Architecture
+RESTful APIs
+Justification:
+Clear separation of frontend and backend
+Standard and easy to test
+Widely accepted in industry
+4. Database Technology
+4.1 Database
+MongoDB
+Justification:
+Schema-flexible (ideal for evolving features)
+Easy to store user profiles, skills, chats, and feedback
+Free tier available (MongoDB Atlas)
+4.2 Database Access
+MongoDB Driver (PyMongo)
+Justification:
+Direct and simple database interaction
+No ORM complexity
+Full control over data structures
+5. Real-Time Communication
+5.1 Technology
+WebSockets (FastAPI WebSocket support)
+Justification:
+Enables real-time chat and negotiation
+Low latency
+No external paid services required
+6. Location & Maps
+6.1 Mapping Service
+OpenStreetMap
+6.2 Map Library
+Leaflet.js
+Justification:
+Completely free and open-source
+No billing or usage limits
+Sufficient accuracy for hyperlocal use cases
+7. Authentication & Security
+7.1 Authentication
+JWT (JSON Web Tokens)
+Justification:
+Stateless authentication
+Easy integration with React frontend
+Scalable and secure
+7.2 Security Practices
+Password hashing
+Input validation
+CORS configuration
+8. Hosting & Deployment
+8.1 Frontend
+Netlify / Vercel (Free Tier)
+8.2 Backend
+Render / Railway (Free Tier)
+Justification:
+Simple deployment
+Zero-cost for academic use
+No containerization required
+9. Development Tools
+Git & GitHub – Version control
+VS Code – Development environment
+Postman – API testing
+10. Stack Summary (One-Look Table)
+Layer
+Technology
+Frontend
+React + JavaScript + CSS
+Backend
+Python + FastAPI
+Database
+MongoDB
+Realtime
+WebSockets
+Maps
+OpenStreetMap + Leaflet
+Auth
+JWT
+Hosting
+Free tier platforms

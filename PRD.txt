@@ -1,0 +1,157 @@
+Product Requirements Document (PRD)
+Project Title
+Hyperlocal Skill & Service Exchange Platform
+1. Overview
+The Hyperlocal Skill & Service Exchange Platform is a web-based application designed to enable students or residents within a limited geographic area (such as a college campus or neighborhood) to exchange skills and services without monetary transactions. Instead of payments, users barter services based on mutual needs, supported by a custom reputation-based trust scoring system.
+The platform focuses on affordability, trust, and community collaboration by allowing users to discover nearby skills, negotiate exchanges in real time, and build credibility through successful service exchanges.
+2. Problem Statement
+Students and individuals within small communities often possess valuable skills (coding, tutoring, repairing, music, cooking, etc.) but lack the financial resources to pay for services they need. Existing platforms focus on monetary transactions and do not adequately support trust-based, hyperlocal skill bartering.
+Additionally, traditional rating systems rely heavily on star ratings, which can be biased or manipulated, leading to unreliable trust evaluation.
+3. Objectives
+Enable skill and service exchange without monetary transactions
+Provide a hyperlocal discovery mechanism for nearby users
+Implement a custom trust score algorithm based on real interactions
+Facilitate real-time negotiation and communication
+Build a scalable, cost-effective platform using modern web technologies
+4. Target Users
+College students within a campus
+Residents within a small neighborhood
+Student clubs or community groups
+Individuals seeking skill-based collaboration
+5. Scope
+In Scope
+User authentication and profile management
+Skill/service listing and discovery
+Location-based user matching
+Real-time chat for negotiation
+Trust score calculation based on service exchanges
+Feedback and reporting system
+Out of Scope
+Monetary payments
+External freelancing integration
+Enterprise-scale deployment
+6. Functional Requirements
+6.1 User Authentication & Authorization
+User registration using email and password
+Secure login using JWT-based authentication
+Role-based access (normal user, admin)
+6.2 User Profile Management
+Profile creation with:
+Name
+Skills offered
+Skills requested
+Location (campus/area)
+Trust score
+Profile update and visibility controls
+6.3 Skill & Service Listings
+Users can:
+Add skills they offer
+Specify availability
+Add descriptions and tags
+CRUD operations for listings
+6.4 Hyperlocal Discovery
+Display nearby users and services using map-based visualization
+Filter skills based on:
+Distance
+Category
+Trust score
+Search functionality
+6.5 Barter Request & Negotiation
+Send service exchange requests
+Accept / reject / counter requests
+Track request status:
+Pending
+Accepted
+Completed
+Cancelled
+6.6 Real-Time Chat
+Real-time messaging between users
+Chat enabled only after request initiation
+Message history storage
+6.7 Trust Score Algorithm
+Dynamic trust score calculation based on:
+Number of successful exchanges
+Completion rate
+Peer feedback
+Response time
+Trust score updates automatically after each exchange
+6.8 Feedback & Review System
+Users can provide structured feedback after service completion
+Feedback contributes to trust score
+Prevention of self-review or duplicate reviews
+6.9 Admin Module
+Monitor reported users
+Moderate inappropriate content
+Deactivate accounts if required
+7. Non-Functional Requirements
+Performance
+API response time < 500ms for most operations
+Support concurrent users within a campus-scale environment
+Security
+Secure authentication using JWT
+Input validation and sanitization
+Protection against common web vulnerabilities
+Scalability
+Modular backend architecture
+Ready for future AI-based trust scoring
+Usability
+Mobile-responsive UI
+Simple and intuitive navigation
+8. Technology Stack
+Frontend
+React.js
+HTML5, CSS3
+JavaScript (ES6+)
+Axios / Fetch API
+Backend
+Python (FastAPI / Flask)
+RESTful API architecture
+Database
+PostgreSQL / MongoDB
+Real-Time Communication
+WebSockets (FastAPI WebSocket support)
+Maps & Location
+OpenStreetMap + Leaflet.js (cost-free)
+Authentication
+JWT-based authentication
+9. System Architecture (High-Level)
+React frontend communicates with backend via REST APIs
+Python backend handles:
+Business logic
+Trust score computation
+Authentication
+WebSocket server manages real-time chat
+Database stores:
+Users
+Skills
+Requests
+Messages
+Feedback
+10. Trust Score Algorithm (High-Level)
+Trust Score is calculated using weighted parameters:
+Successful Exchanges
+Exchange Completion Rate
+User Feedback
+Response Consistency
+The score dynamically updates after every completed service exchange to reflect user reliability.
+11. Future Enhancements
+AI-driven fraud detection
+Machine learning–based trust prediction
+Mobile application
+Community analytics dashboard
+Recommendation engine for skill matching
+12. Assumptions & Constraints
+Assumptions
+Users operate within a limited geographic area
+Internet access is available
+Constraints
+No monetary transactions
+Dependence on third-party map services
+Limited hosting resources (free tier)
+13. Success Metrics
+Number of successful exchanges
+User retention rate
+Trust score reliability
+Platform engagement levels
+14. Conclusion
+The Hyperlocal Skill & Service Exchange Platform aims to foster community-driven collaboration by enabling skill bartering through a trusted, location-aware digital platform. By leveraging React and Python, the system ensures scalability, maintainability, and future extensibility while remaining cost-effective and accessible.

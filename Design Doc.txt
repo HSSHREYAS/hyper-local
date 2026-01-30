@@ -1,0 +1,151 @@
+Based on your Product Requirements Document (PRD) and the Crypto Wallet Dribbble reference, here is a detailed Design Document.
+The core challenge here is translating the "high-stakes, financial, tech-heavy" aesthetic of a crypto wallet into a "community, trust-based, hyperlocal" skill exchange platform. We will treat "Trust Score" as the currency and "Skills" as the assets.
+Design Document: Hyperlocal Skill Exchange (Crypto-Aesthetic Edition)
+1. Design Concept & Philosophy
+Theme: "Social Capital is the New Currency."
+We will adopt the Dark Mode, Glassmorphism, and Neon aesthetic from the reference. Instead of tracking financial wealth, the UI tracks Social Wealth (Trust).
+ * Visual Style: Deep slate/black backgrounds (#0F172A), vibrant neon accents for actions, and translucent "glass" cards for content.
+ * Key Metaphor:
+   * Wallet Balance \rightarrow Trust Score (The hero element).
+   * Crypto Assets \rightarrow My Skills (Listed like coins).
+   * Market Trends \rightarrow Community Activity (Live feed of requests).
+   * Send/Receive \rightarrow Offer/Request (Primary actions).
+2. Visual Identity System
+A. Color Palette (Dark Mode)
+Designed to look sleek and modern, appealing to students/tech-savvy users.
+ * Canvas (Background): #020617 (Deepest Blue/Black).
+ * Glass Surface: #1E293B with backdrop-blur-xl and bg-opacity-60.
+ * Primary (Trust/Growth): #10B981 (Emerald Green) – Used for Trust Score and "Accepted" states.
+ * Secondary (Action): #6366F1 (Indigo/Purple) – Used for "Request Skill" or "Chat".
+ * Accent (Alerts): #F43F5E (Rose) – Used for "Urgent" or "High Demand".
+ * Text: White (#F8FAFC) for headers, Slate (#94A3B8) for secondary text.
+B. Typography
+ * Font: Plus Jakarta Sans or Inter (Google Fonts).
+ * Usage:
+   * Trust Score: ExtraBold, Huge (48px+).
+   * Headings: Bold (Tracking tight).
+   * Body: Medium (High legibility).
+C. Map Style (Hyperlocal Feature)
+Since standard OpenStreetMap is too bright, we will use a Dark Matter tile filter (e.g., CartoDB Dark) to ensure the map looks like a sleek radar screen embedded in the app.
+3. UI/UX Flow & Screen Breakdown
+Screen 1: The "Dashboard" (Home)
+Translating the Crypto Hero Section:
+ * Hero Card (Glassmorphic):
+   * Center Stage: Your current Trust Score (e.g., "98.5") displayed like a bank balance.
+   * Indicator: A small green sparkline graph next to the score showing "reputation growth" over the last week.
+   * Subtitle: "Top Rated Community Member" (Badge).
+ * Action Bar (Floating Pill):
+   * Four circular neon buttons: Find Help (Search), Offer Skill (Plus), Map (Radar Icon), Messages.
+ * "Assets" List (My Skills):
+   * Instead of "Bitcoin $50k", it lists:
+     * Python Tutoring (Icon: Python Logo) | Status: Active.
+     * Guitar Lessons (Icon: Guitar) | Status: Available.
+Screen 2: Hyperlocal Discovery (The Map)
+ * Visuals: Full-screen dark map.
+ * Pins: User avatars pulse with a neon glow (Green = High Trust, Blue = New User).
+ * Interaction: Tapping a pin opens a half-sheet modal (glass effect) showing:
+   * User Name & Trust Score.
+   * Top 3 Skills offered.
+   * "Request Exchange" button.
+Screen 3: Service Detail & Negotiation
+ * Layout: Similar to a "Coin Detail" page.
+ * Header: Big 3D Icon representing the skill (e.g., floating book or code bracket).
+ * Stats Grid:
+   * Exchanges Completed (instead of Market Cap).
+   * Response Time (instead of Volume).
+   * Completion Rate (instead of Circulating Supply).
+ * Action: Large "Initiate Barter" button.
+Screen 4: Real-Time Chat (Negotiation)
+ * Bubbles:
+   * User: Gradient Purple background.
+   * Peer: Dark Grey glass background.
+ * Smart Action Bar:
+   * Top of chat shows a "Contract Status" bar: Pending \rightarrow Accepted \rightarrow Completed.
+   * When the service is done, a "Mark Complete" button glows to trigger the Trust Score update.
+4. Frontend Implementation Strategy (React)
+Tech Stack Refined
+ * Framework: React (Vite).
+ * Styling: Tailwind CSS (Crucial for the dark mode/glass effects).
+ * Animations: Framer Motion (For the "Crypto" feel—smooth graph loading, slide-in cards).
+ * Maps: react-leaflet with a custom dark tile layer.
+ * Icons: Lucide-React (clean, outlined icons).
+Component Hierarchy
+src/
+├── components/
+│   ├── core/
+│   │   ├── GlassCard.jsx       // The translucent container used everywhere
+│   │   ├── TrustGauge.jsx      // Animated score visualizer
+│   │   ├── NeonButton.jsx      // Glowing action buttons
+│   │   └── Avatar.jsx          // User profile image with trust-ring border
+│   ├── map/
+│   │   ├── DarkMap.jsx         // Leaflet wrapper with dark tiles
+│   │   └── UserPin.jsx         // Custom map marker
+│   ├── dashboard/
+│   │   ├── HeroSection.jsx     // Trust score display
+│   │   └── SkillRow.jsx        // List item for skills
+│   └── chat/
+│       ├── ChatBubble.jsx
+│       └── StatusHeader.jsx    // Tracks the barter state
+├── pages/
+│   ├── Home.jsx
+│   ├── ExploreMap.jsx
+│   ├── Profile.jsx
+│   └── Chat.jsx
+└── App.jsx
+
+Key Component Code: The "Trust Score" Hero
+This component replicates the "Total Balance" card from the crypto design.
+import { motion } from 'framer-motion';
+
+const TrustHero = ({ score, rank, growth }) => {
+  return (
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.95 }}
+      animate={{ opacity: 1, scale: 1 }}
+      className="relative w-full p-6 rounded-3xl overflow-hidden bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-white/10 backdrop-blur-xl shadow-2xl"
+    >
+      {/* Background Glow Effect */}
+      <div className="absolute top-[-50%] left-[-20%] w-64 h-64 bg-emerald-500/20 rounded-full blur-3xl" />
+
+      <div className="relative z-10 flex flex-col items-center">
+        <span className="text-slate-400 text-sm font-medium tracking-widest uppercase mb-2">
+          Current Trust Score
+        </span>
+        
+        <h1 className="text-6xl font-extrabold text-white tracking-tight drop-shadow-lg">
+          {score}
+        </h1>
+        
+        <div className="flex items-center gap-2 mt-2 bg-white/5 px-4 py-1.5 rounded-full border border-white/5">
+          <span className="text-emerald-400 font-bold text-sm">+{growth}%</span>
+          <span className="text-slate-400 text-xs">Since last exchange</span>
+        </div>
+
+        <div className="mt-6 w-full flex justify-between px-4 border-t border-white/5 pt-4">
+          <div className="text-center">
+             <p className="text-xs text-slate-400">Rank</p>
+             <p className="text-white font-bold">{rank}</p>
+          </div>
+          <div className="text-center">
+             <p className="text-xs text-slate-400">Exchanges</p>
+             <p className="text-white font-bold">24</p>
+          </div>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+5. Trust Score Algorithm Visualization
+The PRD mentions a complex algorithm. In the design, we visualize this simply:
+ * Reliability: A circular progress bar (Green).
+ * Response Time: A horizontal bar (Blue).
+ * Feedback: A 5-star visual converted to a 10.0 scale.
+Interaction: When a user completes a job, a full-screen "Success" modal appears (like a crypto transaction success), showing the Trust Score ticking up (e.g., 98.0 \rightarrow 98.5) with confetti or particle effects.
+6. Development Roadmap (Frontend)
+ * Setup: Initialize React with Vite + Tailwind. Configure the slate-900 background globally.
+ * UI Kit: Build the GlassCard and NeonButton components first. These are the building blocks.
+ * Map Integration: Implement Leaflet with CartoDB.DarkMatter tiles. Mock the user location data.
+ * Dashboard: Assemble the Home screen with the Trust Hero component.
+ * State Management: Use Zustand to hold the User Profile (Trust Score) and Active Requests.
+ * Navigation: Create the floating bottom dock (glassmorphic) for routing.
